@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mapsFragment">
+
+    <fragment
+        android:id="@+id/mapsFragment"
+        android:name="ru.netology.googlemaps.MapsFragment"
+        android:label="Карта">
+
+        <argument
+            android:name="pointId"
+            app:argType="long"
+            android:defaultValue="0L" />
+
+        <action
+            android:id="@+id/action_mapsFragment_to_pointsFragment"
+            app:destination="@id/pointsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/pointsFragment"
+        android:name="ru.netology.googlemaps.PointsFragment"
+        android:label="Все точки">
+
+        <action
+            android:id="@+id/action_pointsFragment_to_mapsFragment"
+            app:destination="@id/mapsFragment" />
+    </fragment>
+
+</navigation>
